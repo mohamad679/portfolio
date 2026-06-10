@@ -1,0 +1,54 @@
+---
+title: "Architecting Clinical GraphRAG: hybrid vector-graph retrieval at scale"
+description: "A deep dive into combining dense vector searches with structured knowledge graphs using Reciprocal Rank Fusion (RRF) and LangGraph multi-agent systems for medical question answering."
+date: "2026-06-05"
+tags: ["GraphRAG", "LangGraph", "Information Retrieval", "Clinical AI"]
+---
+
+In the clinical domain, standard Retrieval-Augmented Generation (RAG) often falls short. While dense vector retrieval is exceptionally good at finding semantically similar document chunks, it struggles with complex, multi-hop reasoning. For example, answering how a specific gene mutation interacts with a pathway to cause a secondary disease symptom requires tracing explicit connections across multiple clinical entities. 
+
+This is where **Clinical GraphRAG** comes in. By combining structured knowledge graphs (containing nodes like `Patient`, `Symptom`, `Gene`, and `Drug` along with labeled edges like `MUTATES`, `TREATS`, and `CONTRAINDICATED`) with dense semantic vector searches, we can construct a hybrid retrieval pipeline that is both contextually deep and relationally precise.
+
+### The Hybrid Retrieval Pipeline
+
+Our architecture executes two search tracks in parallel:
+1. **Semantic Vector Search**: We generate dense query embeddings (e.g., using `text-embedding-3-large`) and query a vector database like Qdrant to retrieve raw, unstructured clinical trial abstracts and medical guidelines.
+2. **Structured Graph Search**: We use an LLM to generate structured Cypher queries from the user input, extracting entity subgraphs and pathways from a Neo4j instance.
+
+Once both sets of documents and facts are retrieved, they must be combined and ranked. Because vector similarity scores and graph path scores exist on entirely different scales, we utilize **Reciprocal Rank Fusion (RRF)**. RRF ranks items based on their position in the individual retrieval lists rather than their raw scores, producing a robust unified ranking.
+
+Below is a Python implementation of the RRF algorithm used in our retrieval node:
+
+```python
+def reciprocal_rank_fusion(
+    vector_results: list[str], 
+    graph_results: list[str], 
+    k: int = 60
+) -> list[tuple[str, float]]:
+    """
+    Fuses two ranked lists of document IDs using Reciprocal Rank Fusion.
+    k is a constant parameter (usually set to 60) that penalizes low ranks.
+    """
+    rrf_scores = {}
+    
+    # Process vector results
+    for rank, doc_id in enumerate(vector_results, start=1):
+        rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + (1.0 / (k + rank))
+        
+    # Process graph results
+    for rank, doc_id in enumerate(graph_results, start=1):
+        rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + (1.0 / (k + rank))
+        
+    # Sort documents by their fused scores in descending order
+    sorted_results = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
+    return sorted_results
+```
+
+### Multi-Agent Coordination with LangGraph
+
+To coordinate this flow, we deploy a multi-agent system built on **LangGraph**. A main supervisor agent parses the query, decides if query expansion is necessary, and triggers parallel execution loops:
+- **Router Agent**: Analyzes if the query requires purely structural reasoning (graph search), semantic matching (vector search), or a hybrid layout.
+- **Cypher Agent**: Dynamically translates user queries into cypher scripts, catching syntax errors and executing them safely.
+- **Synthesis Agent**: Receives the top-K documents selected by the RRF scoring node, evaluates them for clinical safety, filters out contradictions, and drafts the final structured response.
+
+This hybrid approach guarantees that clinical reasoning is backed by verifiable structured nodes, dramatically reducing hallucinations in mission-critical medical applications.
