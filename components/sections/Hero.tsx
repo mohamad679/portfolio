@@ -70,13 +70,6 @@ export default function Hero() {
             animate="visible"
             className="flex-1 flex flex-col gap-6 text-center md:text-left"
           >
-            {/* Location pill */}
-            <motion.span
-              variants={isAnimated ? itemVariants : undefined}
-              className="inline-flex self-center md:self-start items-center gap-1.5 px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/25 text-xs font-semibold text-violet-300 tracking-widest uppercase"
-            >
-              📍 Turin, Italy
-            </motion.span>
 
             {/* Name */}
             <motion.h1
