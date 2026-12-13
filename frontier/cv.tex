@@ -1,0 +1,306 @@
+\documentclass[10pt,a4paper]{article}
+
+% -----------------------------------------------------------------------------
+% Mohammad Javad Asgari - CV
+% Compile with pdfLaTeX on Overleaf.
+% -----------------------------------------------------------------------------
+
+\usepackage[a4paper,margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdftitle={Mohammad Javad Asgari - CV},pdfauthor={Mohammad Javad Asgari}]{hyperref}
+\usepackage{ragged2e}
+\usepackage{setspace}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\baselinestretch}{1.08}
+
+\titleformat{\section}
+  {\large\bfseries\scshape}
+  {}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\newcommand{\cvheader}[5]{
+  \begin{center}
+    {\LARGE\bfseries #1}\\[3pt]
+    #2 \;\textbar\; \href{mailto:#3}{#3}\\[2pt]
+    \href{https://#4}{#4} \;\textbar\; \href{https://#5}{#5} \;\textbar\; \href{https://huggingface.co/mohi679}{huggingface.co/mohi679}
+  \end{center}
+  \vspace{-5pt}
+}
+
+\newcommand{\entry}[4]{
+  \textbf{#1}\hfill {#2}\\
+  \textit{#3}\hfill {#4}\\[1pt]
+}
+
+\newcommand{\project}[4]{
+  \textbf{#1} \textemdash{} #2 \hfill {#3}\\*
+  \href{https://#4}{#4}\\[1pt]
+}
+
+\newcommand{\stack}[1]{\textit{Stack: #1}\par}
+
+\newlist{tightitemize}{itemize}{1}
+\setlist[tightitemize]{label=\textbullet,leftmargin=1.25em,itemsep=2.5pt,topsep=3pt,parsep=0pt,partopsep=0pt}
+
+\begin{document}
+
+\cvheader
+  {Mohammad Javad Asgari}
+  {Turin, Italy}
+  {m.asgari77@gmail.com}
+  {linkedin.com/in/mohammad-asgarii}
+  {github.com/mohamad679}
+
+\section{Research Profile}
+AI researcher and computer engineer with experience in machine learning, biostatistics, and biomedical data analysis. My work spans single-cell and bulk transcriptomics, EEG and wearable signals, medical imaging, and clinical retrieval systems. I design studies around subject-level validation, external cohorts, calibration, and reproducible evaluation.
+
+\section{Education}
+\entry{MSc, Data Science and Engineering}{2025}{Politecnico di Torino}{Turin, Italy}
+\begin{tightitemize}
+  \item Thesis: ``How Feature Richness Shapes EEG Decoding Across BCI Paradigms'' --- a leakage-free, subject-aware benchmark of five EEG representations (Raw, PSD, Spectrogram, PLV, ApEn) with four models (LDA, LR, CNN, LSTM) across Motor Imagery, ERP, and SSVEP paradigms; findings support a conditional Representation--Richness Principle, with Raw+CNN dominating and ApEn underperforming across all conditions.
+  \item Supervised/advised by Prof. Luca Mesin and Dr. Hossein Ahmadi; emphasis on data hygiene, subject-disjoint splits, and calibration-aware interpretation.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\entry{MSc, Computer Engineering -- Software}{09/2009--09/2011}{Sharif University of Technology}{Tehran, Iran}
+\begin{tightitemize}
+  \item Graduated on 21 September 2011 with GPA 18.16/20; 35 credits passed (32 effective credits). Selected graduate coursework included Software Architecture, Database Designing II, Software Engineering II, Software Testing, Advanced Concepts of Software Engineering, Patterns in Software Engineering, and Decision Support Systems.
+\end{tightitemize}
+
+\begin{samepage}
+\vspace{1.5pt}
+\entry{BSc, Computer Software Engineering}{2002--2006}{Sharif University of Technology}{Tehran, Iran}
+\begin{tightitemize}
+  \item Coursework in algorithms, software systems, databases, and statistics-oriented computing --- the technical foundation for the subsequent decade of applied data and analytics work.
+\end{tightitemize}
+\end{samepage}
+
+\section{Core Technical Competencies}
+
+\subsection{Single-Cell and Computational Biology}
+Scanpy; AnnData; CELLxGENE Census; single-cell RNA-seq quality control; donor-level pseudobulk aggregation; Geneformer V1 embedding extraction; nested donor-level cross-validation; external validation; paired DeLong/bootstrap inference; provenance auditing; confounder-aware analysis planning.
+
+\subsection{Biostatistics, Machine Learning, and Validation Design}
+scikit-learn; PyTorch; logistic regression; random forests; knowledge-guided/pathway-constrained neural networks; GroupKFold; Leave-One-Out and Leave-One-Subject-Out cross-validation; permutation testing; AUROC; AUPRC; F1; Brier score; Expected Calibration Error; conservative baseline comparisons.
+
+\subsection{Neurodegenerative Disease and Biomedical Signal Processing}
+Parkinson's freezing of gait; wearable accelerometry and digital biomarkers; EEG and BCI pipelines (MNE-Python, MOABB); EEG model adaptation and benchmarking (LaBraM, CBraMod, braindecode); video pose features (MediaPipe); subject-wise cross-validation.
+
+\subsection{Medical Imaging and Distribution-Shift Robustness}
+Pretrained chest X-ray classifiers (TorchXRayVision); cross-dataset external validation (CheXpert, VinDr/VinBigData); annotation-uncertainty handling; calibration-bin, subgroup, and bootstrap robustness analysis; standardized prediction schemas and model-adapter contracts.
+
+\subsection{Probabilistic Modelling, Interpretability, and Uncertainty-Aware AI}
+MC Dropout; BALD; predictive entropy; calibration-aware evaluation; Integrated Gradients and attention/activation attribution with cross-method agreement analysis; knowledge distillation (teacher/student); failure-mode documentation; cautious communication of model limits in biomedical settings.
+
+\subsection{Research Engineering and Programming}
+Python; R; SQL/NoSQL; MATLAB; PySpark; Docker; GitHub Actions; pytest; ruff; CLI workflow design; Kaggle and Hugging Face GPU workflows; reproducible open-source repository structure.
+
+\section{Research and Engineering Projects}
+
+\project{PD Blood-Expression Transportability}{Preregistered cross-platform validation of blood transcriptomic classifiers for Parkinson's disease}{2026--present}{doi.org/10.5281/zenodo.23405370}
+
+\stack{Python 3.11, glum (block-penalized logistic regression), GEO (GSE57475, GSE99039), PPMI RNA-seq, nested donor-level cross-validation, paired bootstrap, permutation testing, neuroCombat, SHA-256 provenance, Zenodo preregistration}
+\begin{tightitemize}
+  \item Designed and publicly preregistered (Zenodo) a transportability study testing whether a blood gene-expression block adds discrimination beyond a fixed age/sex and six-cell-marker baseline: two GEO microarray development cohorts (381 donors; 213 PD / 168 controls), a single confirmatory endpoint with a prespecified 0.05-AUROC relevance margin, and an independent RNA-seq external cohort (PPMI) held sealed behind a second public lock.
+  \item Implemented an unpenalized baseline with an explicitly penalized gene block inside nested, donor-separated cross-validation, with source$\times$class weighting and within-source macro-AUROC tuning to neutralize a cohort-prevalence shortcut (cohort-only AUROC 0.572); verified every one of $>$3{,}400 real-data fits with a normalized KKT criterion and ran a 200-replicate label-permutation control on rented cloud CPU.
+  \item Identified batch--diagnosis confounding in a widely reused public PD cohort (GSE99039): batch prevalence alone reached cross-validated AUROC \textbf{0.691}, matching the gene-augmented model (\textbf{0.686}), while within-batch discrimination remained above chance.
+  \item Across both cross-cohort transfer directions and all prespecified sensitivity analyses (sex-chromosome removal, age/sex residualization, panel-gene exclusion, age/sex matching, partial ComBat), the gene block never improved on the cell-marker baseline in full-population cohort-held-out evaluation (PROBE$\rightarrow$GENEPARK $\Delta$AUROC $=-0.178$, 95\% CI $-0.236$ to $-0.121$).
+  \item The external PPMI evaluation was executed once under the locked protocol; the resulting manuscript was submitted to \textit{Parkinsonism and Related Disorders} on 6 December 2026 (see Publications \& Scientific Writing).
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{Lupus Single-Cell Foundation-Model Benchmark}{Preregistered SLE-vs-healthy single-cell benchmarking with corrected external reanalysis}{2026--present}{github.com/mohamad679/lupus-singlecell-foundation}
+
+\stack{Python, scikit-learn, Scanpy, AnnData, CELLxGENE Census, Geneformer V1, donor-level pseudobulk, nested cross-validation, paired DeLong/bootstrap inference, reproducibility auditing}
+\begin{tightitemize}
+  \item Designed a donor-level benchmark comparing frozen Geneformer V1 embeddings with CPM-normalized pseudobulk and an age-only baseline using Perez et al. 2022 as development data (261 donors; 162 SLE / 99 healthy; 1{,}263{,}676 cells) and GSE135779 as an independent external cohort (56 samples; 40 SLE / 16 healthy; 363{,}083 cells), with a 30{,}165-gene shared input space for the main corrected analysis.
+  \item Audited and corrected the original Geneformer V1 extraction and co-primary inference, then versioned validated 256-dimensional donor embeddings, per-donor predictions, checkpoint/provenance metadata, paired DeLong tests, bootstrap confidence intervals, and Holm adjustment; the external cohort had already been examined, so the corrected result is explicitly reported as a reanalysis rather than a new untouched confirmatory validation.
+  \item Corrected shared-gene performance was Geneformer AUROC \textbf{0.7344} (95\% CI 0.6017--0.8597), pseudobulk \textbf{0.8984} (0.8080--0.9677), and age-only \textbf{0.5781} (0.3614--0.7815). Neither prespecified Geneformer-superiority criterion was met; Geneformer vs. pseudobulk was $\Delta$AUROC $=-0.1641$ (95\% paired CI $-0.2916$ to $-0.0384$, Holm-adjusted $p=0.0175$).
+  \item Quantified transport failure and cohort shift: corrected Geneformer development AUROC was \textbf{0.9746} (0.9548--0.9901) versus 0.7344 externally, while a post-hoc cohort-origin probe reached AUROC \textbf{0.9999}; treated this near-complete dataset separability as an interpretability constraint rather than biological evidence.
+  \item Built reproducibility and governance controls around the study: preregistration, SHA-256 freeze/provenance manifests, a one-look original external opening, corrected artifact manifests, deterministic donor/label checks, and an offline feature-to-result reproduction that matched aligned probabilities, discrimination, and paired inference at $10^{-12}$ tolerance. No clinical diagnostic or deployment claim is made.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{Parkinson Wearable Digital Biomarkers}{Research-grade freezing-of-gait baseline from wearable accelerometer time-series}{2026--present}{github.com/mohamad679/parkinson-wearable-digital-biomarkers}
+
+\stack{Python 3.11, scikit-learn, Daphnet FoG dataset, subject-safe windowing, Leave-One-Subject-Out and GroupKFold validation, permutation testing, calibration}
+\begin{tightitemize}
+  \item Built an end-to-end freezing-of-gait pipeline converting wearable accelerometer signals into a reproducible digital-biomarker benchmark across all 10 Daphnet subjects (17,815 subject-safe windows, 25 interpretable features).
+  \item Random forest reached Leave-One-Subject-Out AUROC \textbf{0.7772 $\pm$ 0.1224} (AUPRC 0.3824 $\pm$ 0.1847), validated against chance with a 1,000-iteration permutation test (p = 0.000999); separately quantified subject-leakage risk by contrasting honest subject-aware validation (AUROC 0.7795) against a naive random-window split (AUROC 0.9470), reported explicitly as a cautionary artifact, not a result to cite.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\textbf{EEG Decoding Benchmark} \textemdash{} MSc thesis research on signal representations \hfill 2024--2025\\
+\stack{Python, scikit-learn, PyTorch, MOABB; LDA, LR, CNN, LSTM; spectral, time-frequency, connectivity, and entropy features}
+\begin{tightitemize}
+  \item Benchmarked five EEG representations (Raw, PSD, Spectrogram, PLV, ApEn) against four models (LDA, LR, CNN, LSTM) across Motor Imagery, ERP, and SSVEP using three public MOABB datasets under a unified leakage-free, subject-aware protocol; Raw+CNN dominated (MI BA 0.725, ERP 0.735, SSVEP 0.715), ApEn underperformed in every condition, and CNNs outperformed LSTMs throughout --- empirically validating a conditional Representation--Richness Principle.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{NeuroDecode}{Frozen, evidence-audited benchmark of EEG foundation-model and baseline decoders for Motor Imagery BCI (formerly LaBraM Fine-Tuning for Motor Imagery BCI; repository renamed and restructured)}{2024--2026}{github.com/mohamad679/neurodecode-eeg}
+
+\stack{Python, PyTorch, LaBraM, CBraMod, EEGNet, Riemannian tangent-space baseline, braindecode, MOABB, MNE-Python, PhysioNet EEGMMIDB, frozen subject-disjoint splits, SHA-256 provenance}
+\begin{tightitemize}
+  \item Restructured the earlier LaBraM-only fine-tuning project into a frozen, evidence-linked benchmark on PhysioNet EEGMMIDB (104 retained participants, 18{,}096 five-class epochs: \texttt{feet}/\texttt{hands}/\texttt{left\_hand}/\texttt{rest}/\texttt{right\_hand}, 64 channels $\times$ 400 samples at 160\,Hz), with a subject-disjoint 75/14/15 Train/Development-Validation/Final-Test split frozen before any benchmark run and verified by a SHA-256 hash on the processed dataset; the 15-participant Final Test partition was never evaluated, and no Test-set, production-readiness, or clinical-validity claim is made.
+  \item Benchmarked a scratch EEGNet baseline, a Riemannian tangent-space classifier, partial fine-tuning of the 5.8M-parameter LaBraM EEG foundation model, and both a frozen-probe and a fully fine-tuned CBraMod on identical development data, reporting Macro-F1 on the untouched Development-Validation set rather than Train-only cross-validation: EEGNet original \textbf{0.4191}, EEGNet normalized (Train-only-selected) \textbf{0.4125}, Riemannian baseline \textbf{0.2568}, LaBraM partial fine-tuning \textbf{0.2546}, CBraMod frozen probe \textbf{0.2027}, and CBraMod full fine-tuning \textbf{0.1302} --- tied with the majority-class dummy, because the fully fine-tuned model collapsed to predicting only \texttt{rest} for all 2{,}436 Validation epochs, a failure flagged explicitly rather than reported as competitive accuracy.
+  \item Quantified input standardization's actual effect rather than assuming it would generalize: a Train-only subject-grouped out-of-fold screen showed Macro-F1 rising from 0.3212 to 0.3912 (+0.0700) under normalization, but the normalized model selected on that basis did not beat the historical EEGNet run once scored on the real Development-Validation set (0.4125 vs. 0.4191) --- reported as a non-replication rather than smoothed into a success claim.
+  \item Reported per-subject variability alongside the pooled figure: Development-Validation Macro-F1 for the nominated model ranged from \textbf{0.218} to \textbf{0.704} across the 14 held-out subjects (overall 0.4125, exploratory subject-cluster 95\% interval 0.3486--0.4847), and downgraded the retained attention-rollout maps and Monte-Carlo-Dropout/BALD uncertainty estimates from earlier phases to explicitly non-validated, retrospective artifacts rather than clinical explanations or calibrated uncertainty.
+  \item Research was deliberately stopped after Phase 5.5b (13 October 2026), with no further seeds, tuning sweeps, or benchmark runs in this frozen snapshot; all development-run evidence (JSON results, hashes, and deterministically regenerated figures) is committed and independently checkable via a repository test suite, and no license is currently granted on the source code.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{MedShiftLab-CXR}{Cross-dataset distribution-shift and calibration robustness study for pretrained chest-X-ray classifiers}{2026--present}{github.com/mohamad679/MedShiftLab-CXR}
+
+\stack{Python, TorchXRayVision (DenseNet121), CheXpert, VinDr/VinBigData, standardized prediction schemas, calibration-bin and bootstrap analysis}
+\begin{tightitemize}
+  \item Built a conservative research scaffold (dataset registry, prediction schema, model-adapter contract, reporting layer), then ran a real cross-dataset external-validation chain for a pretrained DenseNet121: CheXpert frontal reference, then full external inference on 15{,}000 VinDr/VinBigData images, with threshold-sweep, calibration-bin, and bootstrap analyses \emph{per label} rather than one pooled figure --- Cardiomegaly and Pleural Effusion held up best (AUROC 0.89, ECE 0.02--0.07), while Atelectasis and Pneumothorax degraded sharply under prevalence shift (AUPRC below 0.05).
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{3D Liver Tumor CT Segmentation}{End-to-end research pipeline for volumetric liver and tumor delineation from CT scans}{2026--present}{github.com/mohamad679/3d-liver-tumor-ct-segmentation}
+
+\stack{3D CT, volumetric medical-image segmentation, liver/tumor mask prediction, medical-image preprocessing, segmentation evaluation}
+\begin{tightitemize}
+  \item Built an end-to-end 3D CT segmentation workflow for liver and tumor mask prediction, covering preprocessing, model training/inference, mask generation, and quantitative evaluation in a reproducible pipeline. The project separates data preparation, prediction, and evaluation for repeatable medical-imaging experiments.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{Glioblastoma Tracking Uncertainty Audit}{Reproducible uncertainty audit for cell tracking, migration, and latent-state dynamics}{2026}{github.com/mohamad679/glioblastoma-cell-tracking-uncertainty}
+
+\stack{Python 3.11--3.13, cell tracking, uncertainty calibration, probabilistic association,\\trajectory dynamics, pytest/coverage, GitHub Actions}
+\begin{tightitemize}
+  \item Built a deterministic technical benchmark from expert Cell Tracking Challenge U373 masks and lineages, including 17 seeded known-truth corruption scenarios, frozen nearest-neighbour baselines, calibrated link probabilities, hard/soft downstream migration analysis, artifact-contract validation, and reproducible real-data CI workflows.
+  \item Closed Stage D v3 with all seven pre-registered gates passing after bounded calibration on Huh7 sequence 01 and one locked evaluation on sequence 02 (1{,}481 transitions): velocity RMSE \textbf{5.270} px/frame versus \textbf{5.436} for the best frozen baseline, mean-speed absolute error \textbf{0.099} px/frame, and 90\% interval coverage \textbf{94.26\%}.
+  \item Executed the immutable Stage E-Final multi-domain sequence-02 evaluation under a frozen protocol and retained the valid REVISE outcome: calibration/selective-risk gates passed, while association-error AUPRC and motion-win gates failed, preserving the negative result rather than retuning after evaluation.
+  \item Completed a post-closure external technical-transfer study on three independent rat PDGFB-glioma brain-slice experiments (100, 190, and 50 tumour tracks; biological $n=3$) with no external retuning: uncertainty improved association-error ranking in 3/3 experiments (mean AUPRC effect \textbf{+0.596}) and selective risk (mean \textbf{+0.079}), while the frozen $p\geq0.5$ hard reconstruction underperformed nearest-neighbour link F1 (mean effect \textbf{-0.0128}).
+  \item Enforced explicit scientific scope: evidence supports reproducible uncertainty auditing and external technical transfer, not human-GBM-wide biological validation, patient-level generalization, clinical utility, or superiority of the frozen uncertainty-compatible hard tracker.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\textbf{SSBD Motor-Behavior Recognition} \textemdash{} proxy motor-behavior recognition from pose-keypoint video \hfill 2026--present\\
+\stack{Python, MediaPipe pose keypoints, GroupKFold, Leave-One-Subject-Out, permutation testing, knowledge distillation}
+\begin{tightitemize}
+  \item Built a video/subject-disjoint pipeline recognizing proxy motor behaviors (arm-flapping, head-banging, spinning vs.\ none) from pose-keypoint features on a public research dataset (SSBD+, 28 accessible videos), explicitly documented as a research proxy task and not a diagnostic or screening tool.
+  \item Validated with GroupKFold and Leave-One-Subject-Out cross-validation plus 1,000-iteration within-group permutation testing; benchmarked a proposed multi-scale distilled skeleton-feature model against logistic-regression and random-forest baselines and reported the honest, mixed outcome (significant vs.\ the permutation null, but not superior to the simplest baseline on AUROC) rather than a favorable framing.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{Pathway-Informed Neural Network for Parkinson's Transcriptomics}{Knowledge-guided AI architecture with dual-attribution interpretability and cross-platform external validation}{2026}{github.com/mohamad679/pathway-informed-pd-transcriptomics}
+
+\stack{Python, PyTorch, Captum (Integrated Gradients), GEOparse, scikit-learn, MSigDB/Reactome; masked sparse pathway layer, permutation testing, frozen-model chain of custody}
+\begin{tightitemize}
+  \item Built a biologically-informed neural network whose first-layer connectivity is structurally masked by 1{,}297 curated Reactome pathways, so it cannot learn gene--pathway links biology does not license; benchmarked against logistic regression, random forest, and a capacity-matched unconstrained MLP on GSE99039 (205 PD, 233 controls; Affymetrix GPL570) under subject-disjoint 5-fold CV, quantifying the accuracy cost of the constraint rather than assuming the prior helps (pooled AUROC 0.703, permutation p = 0.02).
+  \item Interpreted pathway importance via activation gating \emph{and} Integrated Gradients, reporting their strong rank agreement (Spearman $\rho$ = 0.93) rather than treating attention as explanation; reported only fold-stable pathways, with immune/inflammatory and transcriptional pathways dominant and RNA-processing pathways notably \emph{not} --- an honest negative rather than an omission.
+  \item Ran a single-use external validation on an independent cohort on a \emph{different microarray platform} (GSE6613, GPL96): froze the model, recorded its SHA-256 and git-tagged it before scoring, scored once, verified the hash unchanged --- discrimination held across platforms (external AUROC 0.695) while calibration failed under distribution shift (ECE 0.69), reported unadjusted. Scope stated explicitly as steady-state transcript abundance, not RNA dynamics, with splicing-level extension left as future work.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{PD-EEG-SHIFT}{Leakage-Safe Cross-Cohort EEG Benchmark for Parkinson's Disease}{2026--present}{github.com/mohamad679/pd-eeg-shift}
+
+\stack{Python, MNE, scikit-learn, FOOOF, GitHub Actions}
+\begin{tightitemize}
+  \item Designed and executed a preregistered, leakage-safe machine learning benchmark evaluating cross-cohort generalization of resting-state EEG biomarkers for Parkinson's disease across three independent public cohorts (n = 228).
+  \item Built a subject-grouped evaluation pipeline enforcing strict train/test separation, in-fold-only preprocessing, and a version-controlled, hash-verified ``frozen'' model state prior to external validation.
+  \item Conducted a single-use, pre-registered evaluation on a held-out external cohort with bootstrap confidence intervals and permutation testing; identified and quantified a strong acquisition/site confound (AUROC 0.95) affecting within-dataset performance claims in prior literature.
+  \item Implemented calibrated uncertainty quantification (conformal prediction, selective classification) for reliable decision-making under distribution shift, backed by full reproducibility infrastructure --- CI/CD verification gates, provenance-hashed artifacts, and public documentation (preregistration, model card, decision log) enabling independent audit and replication.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{Signal-to-Evidence OHDSI/OMOP Research Pipeline}{Reproducible observational research pipeline on the OMOP Common Data Model}{2026--present}{github.com/mohamad679/signal-to-evidence-ohdsi}
+
+\stack{R, OHDSI, OMOP CDM, Eunomia, CohortMethod, Quarto, GitHub Actions}
+\begin{tightitemize}
+  \item Developed a reproducible observational research pipeline using the OHDSI/OMOP Common Data Model and Eunomia sample data, covering cohort construction, covariate extraction, propensity-score adjustment, outcome estimation, subgroup analysis, and sensitivity analysis.
+  \item Implemented an active-comparator, new-user study design with preference-score trimming, 1:1 propensity-score matching, covariate-balance assessment, and cluster-robust confidence intervals, with automated Quarto reporting (study summaries, effect estimates, balance diagnostics, publication-ready tables and figures).
+  \item Built GitHub Actions workflows for R parsing, linting, testing, reproducibility checks, report rendering, and security/privacy validation.
+  \item Designed safeguards preventing patient-level data, credentials, database files, and disclosure-unsafe outputs from being committed or published, and documented the study protocol, methodological assumptions, release process, limitations, and citation metadata for transparent, reproducible research.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\textbf{Deep Learning for Polyp Detection} \textemdash{} Clinical computer vision for colonoscopy polyp detection \hfill 2023--2024\\
+\stack{Python, PyTorch, Mask R-CNN, ResNet50, LabelMe annotation, clinical image evaluation}
+\begin{tightitemize}
+  \item Trained a Mask R-CNN detector with a ResNet50 backbone on a proprietary clinical dataset of 100,000+ anonymised colonoscopy images (806 annotated colon-polyp images, LabelMe-labelled, 7:2:1 train/test/evaluate split), provided by a GI specialist at Lorestan University of Medical Sciences, Khorramabad, Iran.
+  \item On held-out evaluation (81 polyp cases), correctly detected 73/81 polyps (5 false positives, 8 missed): accuracy 83.9\%, precision 93.58\%, sensitivity 90.12\%, F1 91.82\%; framed around detection performance and sensitivity/false-negative trade-offs rather than unsupported clinical-deployment claims.
+  \item The clinical dataset is proprietary and cannot be redistributed under the institutional data-use agreement. Code and results are available on request.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{NeuroSight}{Full-stack multimodal medical-AI research scaffold for MRI, EEG, and cognitive-score fusion}{2026--present}{github.com/mohamad679/NeuroSight}
+
+\stack{Python 3.11, PyTorch, MONAI, FastAPI, Pydantic, LangGraph, Gradio, React/Next.js,\\Grad-CAM++, attention-based fusion, ONNX, GitHub Actions}
+\begin{tightitemize}
+  \item Architected a full-stack multimodal medical-AI research scaffold combining separate encoders for 3D MRI volumes, EEG time-series, and cognitive scores with cross-modality attention fusion, missing-modality masking, and modality dropout; implemented a MONAI Vision Transformer path with a compact CPU-safe 3D CNN fallback for reproducible demo and CI environments.
+  \item Built typed FastAPI services for multimodal upload, risk-profile workflows, Server-Sent Events, evaluation, explainability, model-registry, knowledge-graph, and governance endpoints, together with Gradio and React/Next.js interface surfaces and strict Pydantic data contracts.
+  \item Implemented model-behaviour diagnostics through MRI Grad-CAM++ and cognitive-feature attention maps, plus a LangGraph supervisor with deterministic safety checks, explicit abstention boundaries, model-card validation, API-contract checks, drift hooks, ONNX export pathways, provenance-aware benchmark reports, and automated repository-quality gates.
+  \item Audited and corrected synthetic leakage in the public benchmark: earlier MRI/EEG embeddings were derived from cognitive variables, so version 0.3.0 replaced them with independent noise embeddings and documented the resulting fusion underperformance as the expected honest sanity check. The repository contains synthetic/demo evidence only and makes no clinical-validity, diagnostic, or medical-device claim.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{Clinical GraphRAG Pro}{Production-inspired clinical retrieval, temporal knowledge-graph, and grounded-generation platform}{2026--present}{github.com/mohamad679/clinical-graphrag-pro}
+
+\stack{Python, FastAPI, PostgreSQL, Redis, Celery, FAISS, BM25, PostgreSQL full-text search, Reciprocal Rank Fusion, cross-encoder reranking, LangGraph, JWT/RBAC, Prometheus, Docker}
+\begin{tightitemize}
+  \item Engineered a multi-tenant clinical question-answering platform combining dense FAISS retrieval, local BM25 sparse retrieval, PostgreSQL full-text search for database-backed runtime retrieval, Reciprocal Rank Fusion, optional cross-encoder reranking, and a temporal clinical knowledge graph with PostgreSQL as the authoritative store and an optional Neo4j mirror.
+  \item Built LangGraph workflow orchestration and citation-grounded answer generation with safe-buffered SSE streaming: candidate answers are checked for source grounding and abstention requirements before answer tokens are emitted, preventing unvalidated content from being streamed directly to users.
+  \item Implemented FastAPI services with JWT/RBAC access control, tenant isolation, session and audit logging, Redis/Celery background processing, cache fallbacks, provider abstraction, production-mode configuration checks, Prometheus/Grafana observability, Docker deployment, and a static Web Components frontend.
+  \item Evaluated retrieval on a synthetic 135-query benchmark with duplicate/leakage checks: Recall@5 improved from 74.58\% for dense FAISS and 84.17\% for sparse retrieval to 86.25\% with hybrid RRF and 90.42\% with reranking; the latency increase from reranking was measured explicitly, so it remains opt-in on latency-sensitive paths. Results are synthetic engineering benchmarks, not clinical validation or evidence of medical utility.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\project{Self-Healing RAGOps Control Plane}{Evaluation-driven reliability and guarded remediation for multi-tenant RAG systems}{2026--present}{github.com/mohamad679/self-healing-ragops-control-plane}
+
+\stack{Python, FastAPI, RAG evaluation, drift detection, PostgreSQL, Redis, pgvector, OpenTelemetry, Prometheus, Docker Compose, Kubernetes, Terraform, React/Vite}
+\begin{tightitemize}
+  \item Built a production-inspired LLMOps reliability control plane that scores faithfulness, relevance, safety, retrieval quality, and citation grounding; monitors sliding-window drift against baseline quality profiles; and converts detected failures into structured remediation tickets.
+  \item Implemented the complete application-layer healing workflow --- drift event, failure ticket, remediation proposal, shadow validation, canary gate, promotion, and rollback --- with explicit rejection paths for poor-quality, unsafe, and invalid-citation candidates. ``Self-healing'' is scoped to retrieval, prompts, configuration, provider routing, and release control rather than foundation-model weight repair.
+  \item Added tenant-aware FastAPI routing, authentication and rate-limiting hooks, semantic caching, health and metrics endpoints, plus adapters for PostgreSQL, Redis, pgvector, OpenTelemetry, and Prometheus; supplied Docker Compose, Kubernetes, Terraform, and React/Vite dashboard artifacts for production-like verification without claiming managed deployment.
+  \item Created a deterministic offline reviewer path requiring no external API keys, with synthetic golden cases, shadow validation, canary-gate, and rollback evidence, repository-hygiene checks, and automated contract tests; the documented focused verification suite completed 18 tests successfully while optional external integrations remain replaceable by local stubs.
+\end{tightitemize}
+
+\section{Professional Experience}
+
+\entry{Head of Informatics \& Statistics}{2010--2020}{Regulated Commercial Banking}{Iran}
+\begin{tightitemize}
+  \item Led informatics and statistics functions for 10 years in a regulated commercial bank under Central Bank of Iran oversight, owning analytical pipelines for compliance, risk management, and regulatory reporting across 34 branches.
+  \item Managed a 10-person team and built statistical/risk-classification workflows where false positives and false negatives carried direct regulatory consequences --- translating technical analysis for auditors and non-technical stakeholders on a routine basis.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\entry{Data Scientist \& AI Consultant}{2024--2025}{Applied data science and AI workflow design}{Remote / Italy}
+\begin{tightitemize}
+  \item Translated stakeholder requirements into practical AI/data products, combining statistical modelling, Python pipelines, and reproducible evaluation in regulated business contexts.
+\end{tightitemize}
+
+\vspace{1.5pt}
+\entry{Data Analyst \& Data Engineer (Internship)}{2025 (approx.\ 3 months)}{Halal Gelatin}{Remote}
+\begin{tightitemize}
+  \item Contributed to a team sales-forecasting model, covering data engineering and analytical work for demand/sales prediction.
+\end{tightitemize}
+
+\section{Publications \& Scientific Writing}
+\begin{tightitemize}
+  \item Asgari, M.J. ``External transport of donor-level SLE classifiers across two cohorts: corrected Geneformer V1 and pseudobulk analysis.'' Submitted to \textit{Lupus}, 2026 (manuscript LUP-26-550); preprint on bioRxiv.
+  \item Ahmadi, H.; \textbf{Asgari, M.J.}; Siahpoosh, M.; Celano, S.; Dellisanti, C.; Cazacu, D.A.; Mesin, L. ``Semantic Information in EEG and Its Implications for Brain--Computer Interfaces: A Systematic Evidence Map with a Human Scalp-EEG Core, 2015--June 2026.'' Submitted to \textit{Journal of Neural Engineering}, 2026 (under review).
+  \item \textbf{Asgari, M.J.}; Saeidpour, S. ``Blood gene expression in Parkinson's disease: external evaluation from microarray to RNA sequencing.'' Submitted to \textit{Parkinsonism and Related Disorders}, 6 December 2026 (manuscript PARKRELDIS-D-26-02080); first and corresponding author. \href{https://doi.org/10.5281/zenodo.23405371}{Preregistered protocol}.
+  \item First-author MSc thesis: ``How Feature Richness Shapes EEG Decoding Across BCI Paradigms'' --- available as a scientific writing sample.
+\end{tightitemize}
+
+\section{Research Interests}
+Integrative multi-omics, neurodegenerative disease, biomedical time series, knowledge-guided models, biostatistics, external validation, and open-source computational biology. \textbf{Languages:} Persian (native), English (fluent), and Italian (elementary).
+
+\end{document}

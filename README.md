@@ -12,7 +12,7 @@ From the repository root, run `npm run dev` with Node 22 and Python 3 installed.
 - [build.mjs](frontier/build.mjs) renders indexable HTML, JSON-LD, sharing metadata, navigation and project pages. Set SITE_URL to the HTTPS origin for absolute sharing links, canonical tags and sitemap generation.
 - [style.css](frontier/assets/style.css) defines the palette, editorial type, responsive art direction and motion states. The original WebP scenes are local. Reference screenshots are excluded.
 - [world.js](frontier/assets/world.js) tracks chapter position with native scroll. Chapter three uses a full-width illustration. Each project group and its case studies use the matching panel in experiments.webp. The panel order is defined in build.mjs. CSS sticky positioning keeps the artwork in view without a render loop. All text is HTML.
-- [cv.py](frontier/cv.py) optionally rebuilds the one-page public summary from inside frontier with Python and ReportLab. Verify the PDF before committing. The private application CV and references are excluded.
+- [cv.tex](frontier/cv.tex) is the source for the public CV. Compile it with Tectonic, then copy the generated PDF to `frontier/assets/asgari.pdf`. Verify the PDF before committing. The original application CV and referee contacts are excluded.
 
 ## Editorial decisions
 
