@@ -1,0 +1,7 @@
+[build]
+  base = "frontier"
+  command = "node build.mjs"
+  publish = "../out"
+
+[build.environment]
+  NODE_VERSION = "22"

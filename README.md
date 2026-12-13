@@ -1,82 +1,27 @@
-# Mohammad Asgari — Portfolio Website
+# Obsidian Frontier
 
-A production-grade Next.js 16 portfolio for Mohammad Asgari. Features custom dynamic static UI components, Framer Motion animations, Lenis smooth scrolling, and a Three.js neural network interactive hero background.
+Mohammad Javad Asgari’s six-chapter research portfolio. Production source lives in [frontier](frontier). The build uses Node 22 and standard library modules only. There is no dependency installation or server at runtime.
 
-## Features
+## Run locally
 
-- **Dynamic Showcase**: Responsive UI with dark background theme (`bg-[#050505]`) and glassmorphism cards (`backdrop-blur-sm`).
-- **Interactive Three.js Background**: High-performance interactive neural network visualization on the Hero section.
-- **Project Detail & Demos**: Structured project pages with interactive sandboxes embedded in iframes.
-- **Technical Blog**: Integrated MDX blog support.
-- **Secure Contact Form**: Bot trap honeypot protection, HTML-escaping to prevent XSS, and server-side rate limiting (combining memory fallback and Upstash Redis).
-- **SEO & Performance**: Configured sitemap, robots.txt, semantic HTML structures, and responsive layouts.
+From the repository root, run `npm run dev` with Node 22 and Python 3 installed. Visit http://127.0.0.1:4173. After edits run `npm run build` and refresh. Run `node frontier/test.mjs` to build and check chapters, navigation, project pages and the PDF. Publish only a fresh **out** directory. Use a clean checkout when removing pages or changing domains to avoid obsolete output.
 
-## Technology Stack
+## Edit content
 
-- **Framework**: Next.js 16 (App Router)
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Smooth Scroll**: Lenis
-- **3D Graphics**: Three.js, React Three Fiber (R3F)
-- **Forms**: React Hook Form, Zod
-- **Backend Service**: Resend (email delivery), Upstash Redis (rate limiting)
+- [profile.json](frontier/profile.json) holds trusted editorial input interpolated into HTML. Review special characters and URLs. Project IDs correspond to GitHub repository names and form lowercase routes. Each project uses a group and a source (repo, URL, or null) for the topic index and optional links. Each record supplies a question, contribution, architecture and evaluation.
+- [build.mjs](frontier/build.mjs) renders indexable HTML, JSON-LD, sharing metadata, navigation and project pages. Set SITE_URL to the HTTPS origin for absolute sharing links, canonical tags and sitemap generation.
+- [style.css](frontier/assets/style.css) defines the palette, editorial type, responsive art direction and motion states. The original WebP scenes are local. Reference screenshots are excluded.
+- [world.js](frontier/assets/world.js) tracks chapter position with native scroll. Chapter three uses a full-width illustration. Each project group and its case studies use the matching panel in experiments.webp. The panel order is defined in build.mjs. CSS sticky positioning keeps the artwork in view without a render loop. All text is HTML.
+- [cv.py](frontier/cv.py) optionally rebuilds the one-page public summary from inside frontier with Python and ReportLab. Verify the PDF before committing. The private application CV and references are excluded.
 
-## Getting Started
+## Editorial decisions
 
-### Prerequisites
+The supplied December CV supersedes the earlier shortened name, GitHub profile, employment timeline and project scores. It distinguishes corrected validation results, synthetic experiments and submitted manuscripts. Check publication status and external links before launch. The handwritten role is a professional summary, not an institutional appointment.
 
-- Node.js 18.x or later
-- npm or yarn
+The previous Next app remains available with its original dependencies via npm run prototype after npm ci. Its blog, embedded demos and server email endpoint are outside the static build. Direct project links and mailto replace those entry points. Recheck old material against the current CV before republishing it. No API key, analytics, tracking or remote fonts are used.
 
-### Installation
+## Validation
 
-1. Clone or copy the repository.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Set up environment variables:
-   ```bash
-   cp .env.example .env.local
-   ```
-   Open `.env.local` and populate the required keys.
+Chrome checks covered 320, 390, 768, 1024 and 1440 px, reduced motion, navigation, the project routes and PDF response. Axe checks in the projects section passed at 390 and 1440 px. Mobile Lighthouse on localhost scored 100 each for accessibility, best practices and SEO. An unthrottled local Chrome trace measured LCP 462 ms and CLS 0.00. Repeat on the production origin and collect field INP after launch. These local readings are device-specific.
 
-### Running Locally
-
-To run the development server:
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the portfolio.
-
-### Build and Lint
-
-To verify TypeScript compilation, Next.js build correctness, and ESLint conformity:
-
-```bash
-# Run linting
-npm run lint
-
-# Build production bundle
-npm run build
-```
-
-## Setup & Configuration
-
-### Site Customizations (`data/site.ts`)
-
-Centralized configurations for social links, universities, and asset availabilities are defined in [site.ts](file:///Users/mohsenshamsijazeb/.gemini/antigravity-ide/scratch/portfolio/data/site.ts).
-- Update `email`, `githubUrl`, and `linkedinUrl`.
-- Configure `cvAvailable` to `true` once your resume is placed inside the `public/` directory (e.g., `public/cv.pdf`).
-- Define your BSc university name in `university.bsc`.
-
-### Contact Form Rates and Limits
-
-The contact form uses **Upstash Redis** for persistent rate limiting across request instances. 
-- Populate `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in `.env.local` to leverage this.
-- If these keys are not set, the contact form automatically falls back to an **in-memory IP-based limiter**.
-
-## Deployment
-
-Refer to [DEPLOY.md](file:///Users/mohsenshamsijazeb/.gemini/antigravity-ide/scratch/portfolio/DEPLOY.md) for full, step-by-step instructions on deploying the portfolio on Vercel, linking custom domains on Namecheap, and registering with Google Search Console.
+See [deployment instructions](DEPLOY.md).

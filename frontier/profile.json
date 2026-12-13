@@ -1,0 +1,345 @@
+{
+  "name": "Mohammad Javad Asgari",
+  "role": "AI Researcher & Computer Engineer",
+  "email": "m.asgari77@gmail.com",
+  "links": {
+    "GitHub": "https://github.com/mohamad679",
+    "LinkedIn": "https://linkedin.com/in/mohammad-asgarii",
+    "Hugging Face": "https://huggingface.co/mohi679"
+  },
+  "intro": "I build machine learning systems for biomedical research, from single-cell data to brain signals.",
+  "about": "I spent a decade leading informatics and statistics in banking. At Politecnico di Torino, my master’s thesis took me into EEG decoding. Today I study what happens when a model meets a new patient, hospital or measurement platform.",
+  "education": [
+    [
+      "2025",
+      "MSc, Data Science and Engineering",
+      "Politecnico di Torino"
+    ],
+    [
+      "2011",
+      "MSc, Computer Engineering — Software",
+      "Sharif University of Technology"
+    ],
+    [
+      "2006",
+      "BSc, Computer Software Engineering",
+      "Sharif University of Technology"
+    ]
+  ],
+  "experience": [
+    [
+      "2025",
+      "Data Analyst & Data Engineer Intern",
+      "Halal Gelatin"
+    ],
+    [
+      "2024–25",
+      "Data Scientist & AI Consultant",
+      "Remote / Italy"
+    ],
+    [
+      "2010–20",
+      "Head of Informatics & Statistics",
+      "Commercial banking"
+    ]
+  ],
+  "skills": {
+    "Machine learning": "Python, PyTorch, scikit-learn, EEGNet",
+    "Computational biology": "Scanpy, AnnData, CELLxGENE Census",
+    "Validation": "GroupKFold, permutation tests, calibration",
+    "AI infrastructure": "FastAPI, Redis, PostgreSQL, Docker, FAISS"
+  },
+  "projects": [
+    {
+      "id": "neurodecode-eeg",
+      "title": "NeuroDecode",
+      "field": "EEG decoding",
+      "year": "2024–26",
+      "question": "How well do pretrained EEG models generalize to unseen participants?",
+      "work": "I compared EEGNet and a Riemannian classifier with LaBraM and CBraMod on identical motor imagery data. I kept model selection inside the training split and examined variability across 14 held-out participants.",
+      "flow": [
+        "EEG epochs",
+        "Subject split",
+        "Decoder",
+        "Macro-F1"
+      ],
+      "result": "Original EEGNet reached 0.4191 validation macro-F1. Fully fine-tuned CBraMod predicted rest for all 2,436 epochs, matching the majority baseline at 0.1302.",
+      "group": "Brain & movement",
+      "source": "repo"
+    },
+    {
+      "id": "pd-eeg-shift",
+      "title": "PD-EEG-SHIFT",
+      "field": "Cross-cohort EEG",
+      "year": "2026–present",
+      "question": "Can EEG classifiers distinguish Parkinson’s disease from differences between recording sites?",
+      "work": "I grouped 228 participants across three cohorts by subject, fitted preprocessing inside each training fold and froze the model before external testing. I used MNE and scikit-learn to evaluate resting-state recordings.",
+      "flow": [
+        "Resting EEG",
+        "Grouped folds",
+        "Frozen model",
+        "External cohort"
+      ],
+      "result": "Recording site was predictable with an AUROC of 0.95. This strong site signal complicates the interpretation of within-cohort disease classification.",
+      "source": "repo",
+      "group": "Brain & movement"
+    },
+    {
+      "id": "parkinson-wearable-digital-biomarkers",
+      "title": "Parkinson’s Wearables",
+      "field": "Digital biomarkers",
+      "year": "2026–present",
+      "question": "Can accelerometers identify freezing of gait in a person excluded from training?",
+      "work": "I built a pipeline for all ten Daphnet subjects. It extracts 25 interpretable features from 17,815 windows and keeps each subject’s recordings together during validation.",
+      "flow": [
+        "Acceleration",
+        "Windowing",
+        "Random forest",
+        "Held-out subject"
+      ],
+      "result": "Leave-one-subject-out AUROC averaged 0.7772 ± 0.1224. A separate leakage audit showed how random window splits inflate apparent performance.",
+      "group": "Brain & movement",
+      "source": "repo"
+    },
+    {
+      "id": "eeg-decoding-benchmark",
+      "title": "EEG Decoding Benchmark",
+      "field": "MSc thesis",
+      "year": "2024–25",
+      "question": "Which EEG representation works best across three brain–computer interface tasks?",
+      "work": "I compared five signal representations and four classifiers on three public MOABB datasets. I kept participants separate across splits and applied the same protocol to motor imagery, event-related potentials and steady-state visual responses.",
+      "flow": [
+        "MOABB",
+        "Five representations",
+        "Four classifiers",
+        "Balanced accuracy"
+      ],
+      "result": "A CNN trained on raw signals achieved the highest balanced accuracy across the three tasks, scoring 72.5%, 73.5% and 71.5%, respectively.",
+      "source": null,
+      "group": "Brain & movement"
+    },
+    {
+      "id": "ssbd-motor-behavior",
+      "title": "SSBD Motor-Behavior Recognition",
+      "field": "Pose estimation",
+      "year": "2026–present",
+      "question": "Can movement patterns be recognized from pose landmarks alone?",
+      "work": "I extracted MediaPipe landmarks from 28 SSBD+ videos and compared a distilled model with logistic regression and random forests. I kept videos and subjects separate across splits and ran 1,000 within-group permutations.",
+      "flow": [
+        "Video",
+        "Pose landmarks",
+        "Motion features",
+        "Held-out subjects"
+      ],
+      "result": "The model performed above chance but did not beat simpler baselines. This study concerns visible movement patterns only and has no diagnostic purpose.",
+      "source": null,
+      "group": "Brain & movement"
+    },
+    {
+      "id": "lupus-singlecell-foundation",
+      "title": "Lupus Single-Cell Benchmark",
+      "field": "Computational biology",
+      "year": "2026–present",
+      "question": "Do learned cell embeddings outperform aggregated counts on an independent cohort?",
+      "work": "I compared Geneformer V1 with donor-level pseudobulk and age baselines across 261 development donors and 56 external samples. After auditing the embedding extraction, I versioned a correction and reran the shared-gene analysis.",
+      "flow": [
+        "PBMC RNA-seq",
+        "Donor aggregation",
+        "Frozen models",
+        "External test"
+      ],
+      "result": "In the corrected external reanalysis, Geneformer reached 0.7344 AUROC and pseudobulk reached 0.8984. Neither prespecified superiority criterion was met.",
+      "group": "Genomics & cell dynamics",
+      "source": "repo"
+    },
+    {
+      "id": "pd-blood-expression",
+      "title": "Parkinson’s Blood Gene Expression",
+      "field": "Cross-platform validation",
+      "year": "2026–present",
+      "question": "Does blood gene expression add predictive value beyond demographic and cell markers?",
+      "work": "I preregistered a comparison using 381 donors from two microarray cohorts. I trained models with and without the gene block and evaluated the locked protocol once on independent PPMI RNA sequencing data.",
+      "flow": [
+        "GEO cohorts",
+        "Donor-level validation",
+        "Locked protocol",
+        "PPMI"
+      ],
+      "result": "Adding genes did not improve performance in either direction of transfer between the microarray cohorts. Batch prevalence alone reached 0.691 AUROC in GSE99039, close to the augmented model’s 0.686.",
+      "source": "https://doi.org/10.5281/zenodo.23405371",
+      "group": "Genomics & cell dynamics"
+    },
+    {
+      "id": "pathway-informed-pd-transcriptomics",
+      "title": "Pathway-Informed Neural Network",
+      "field": "Parkinson’s transcriptomics",
+      "year": "2026",
+      "question": "What happens when a neural network can only connect genes through known biological pathways?",
+      "work": "I constrained the first PyTorch layer using 1,297 Reactome pathways. I compared the network with three baselines and checked whether activation gating and Integrated Gradients ranked pathways similarly.",
+      "flow": [
+        "Gene expression",
+        "Reactome mask",
+        "Attribution",
+        "External platform"
+      ],
+      "result": "The two attribution methods agreed closely in rank (Spearman ρ = 0.93). On an independent platform the frozen model reached 0.695 AUROC, but its probabilities were poorly calibrated.",
+      "source": "repo",
+      "group": "Genomics & cell dynamics"
+    },
+    {
+      "id": "glioblastoma-cell-tracking-uncertainty",
+      "title": "Glioblastoma Cell Tracking",
+      "field": "Uncertainty audit",
+      "year": "2026",
+      "question": "Can uncertainty flag unreliable links between cells in consecutive frames?",
+      "work": "I built a benchmark with expert cell masks, reference lineages and 17 controlled error scenarios. I then evaluated the frozen tracker on three independent rat glioma brain-slice experiments without retuning.",
+      "flow": [
+        "Cell masks",
+        "Candidate links",
+        "Calibration",
+        "Trajectory audit"
+      ],
+      "result": "Uncertainty improved error ranking in all three experiments. The final tracker still scored below nearest-neighbor matching on link F1. The transfer study covers three experiments only.",
+      "source": "repo",
+      "group": "Genomics & cell dynamics"
+    },
+    {
+      "id": "NeuroSight",
+      "title": "NeuroSight",
+      "field": "Multimodal AI",
+      "year": "2026–present",
+      "question": "How can a fusion benchmark detect information leakage across modalities?",
+      "work": "I built typed FastAPI endpoints for multimodal data, evaluation and model governance. An audit showed that the demo’s MRI and EEG embeddings were derived from cognitive variables.",
+      "flow": [
+        "MRI / EEG / scores",
+        "Pydantic",
+        "Fusion",
+        "Evaluation"
+      ],
+      "result": "In v0.3.0 I replaced the leaked embeddings with independent noise. Fusion then underperformed as expected in this synthetic sanity check. No clinical validation is claimed.",
+      "group": "Medical imaging",
+      "source": "repo"
+    },
+    {
+      "id": "MedShiftLab-CXR",
+      "title": "MedShiftLab-CXR",
+      "field": "Distribution shift",
+      "year": "2026–present",
+      "question": "How do chest X-ray predictions change across hospital datasets?",
+      "work": "I built a common prediction format and model adapter for DenseNet121. I used frontal CheXpert images as a reference and ran external inference on 15,000 VinDr/VinBigData images.",
+      "flow": [
+        "CheXpert",
+        "DenseNet121",
+        "VinDr",
+        "Calibration analysis"
+      ],
+      "result": "I examined discrimination and calibration label by label. Threshold sweeps and bootstrap estimates show how performance varies across operating points and datasets.",
+      "source": "repo",
+      "group": "Medical imaging"
+    },
+    {
+      "id": "3d-liver-tumor-ct-segmentation",
+      "title": "3D Liver Tumor Segmentation",
+      "field": "Volumetric CT",
+      "year": "2026–present",
+      "question": "How can liver and tumor masks be evaluated consistently across 3D CT experiments?",
+      "work": "I built a workflow that preprocesses CT volumes, trains a segmentation model and generates separate masks for the liver and tumors. Each stage has a distinct role in the experiment.",
+      "flow": [
+        "CT volumes",
+        "Preprocessing",
+        "Mask prediction",
+        "Evaluation"
+      ],
+      "result": "Separating prediction from quantitative evaluation lets me reassess generated masks without repeating training or changing the input preparation.",
+      "source": "repo",
+      "group": "Medical imaging"
+    },
+    {
+      "id": "polyp-detection",
+      "title": "Deep Learning for Polyp Detection",
+      "field": "Computer vision",
+      "year": "2023–24",
+      "question": "How often does an image detector miss a polyp in held-out colonoscopy cases?",
+      "work": "I trained Mask R-CNN with a ResNet50 backbone using 806 annotated images from a restricted clinical collection. I used LabelMe annotations and separate training, testing and evaluation sets.",
+      "flow": [
+        "Colonoscopy",
+        "LabelMe",
+        "Mask R-CNN",
+        "Held-out cases"
+      ],
+      "result": "The detector found 73 of 81 polyps, missed eight and produced five false positives. Sensitivity was 90.12%. The underlying clinical images cannot be redistributed.",
+      "source": null,
+      "group": "Medical imaging"
+    },
+    {
+      "id": "clinical-graphrag-pro",
+      "title": "Clinical GraphRAG Pro",
+      "field": "Retrieval systems",
+      "year": "2026–present",
+      "question": "When is the extra latency of reranking worth paying?",
+      "work": "I built a FastAPI retrieval service combining dense and lexical search through reciprocal rank fusion. Redis and Celery handle background jobs. A cross-encoder can rerank the fused candidates.",
+      "flow": [
+        "FAISS + BM25",
+        "Rank fusion",
+        "Optional reranking",
+        "LangGraph"
+      ],
+      "result": "On a synthetic 135-query benchmark, Recall@5 rose from 74.58% for dense retrieval to 86.25% with fusion and 90.42% with reranking. I kept the slower reranker optional. This benchmark measures retrieval only.",
+      "group": "AI & data systems",
+      "source": "repo"
+    },
+    {
+      "id": "self-healing-ragops-control-plane",
+      "title": "Self-Healing RAGOps",
+      "field": "AI infrastructure",
+      "year": "2026–present",
+      "question": "How can a retrieval service test a proposed change before rolling it out?",
+      "work": "I implemented tenant-aware routing and a deterministic offline review path. Synthetic cases exercise shadow validation, canary checks and rollback without external API keys.",
+      "flow": [
+        "Evaluation",
+        "Shadow run",
+        "Canary gate",
+        "Promote or revert"
+      ],
+      "result": "The focused verification suite passed 18 tests. The offline checks cover control logic. External integrations remain optional.",
+      "group": "AI & data systems",
+      "source": "repo"
+    },
+    {
+      "id": "signal-to-evidence-ohdsi",
+      "title": "Signal-to-Evidence",
+      "field": "Observational research",
+      "year": "2026–present",
+      "question": "How can an observational study be reproduced from cohort selection to the final report?",
+      "work": "I built an R pipeline using OHDSI tools and Eunomia sample data in the OMOP format. I matched new users of two treatments by propensity score and checked covariate balance before estimating outcomes.",
+      "flow": [
+        "OMOP cohorts",
+        "Matching",
+        "Effect estimates",
+        "Quarto"
+      ],
+      "result": "Automated reports include subgroup comparisons, sensitivity analyses and confidence intervals. GitHub Actions checks reproducibility and guards against publishing patient-level records.",
+      "source": "repo",
+      "group": "AI & data systems"
+    }
+  ],
+  "research": [
+    [
+      "Submitted · December 2026",
+      "Blood gene expression in Parkinson’s disease",
+      "First and corresponding author. I tested whether gene expression adds predictive value beyond demographic and cell-marker baselines across microarray and RNA sequencing platforms.",
+      "https://doi.org/10.5281/zenodo.23405371"
+    ],
+    [
+      "Under review · 2026",
+      "Semantic information in EEG",
+      "Co-author of a systematic evidence map of scalp EEG studies from 2015 through June 2026, submitted to the Journal of Neural Engineering."
+    ],
+    [
+      "Ongoing",
+      "Calibration across hospitals",
+      "In MedShiftLab-CXR, I examine changes in discrimination and calibration for individual chest X-ray labels across datasets.",
+      "https://github.com/mohamad679/MedShiftLab-CXR"
+    ]
+  ]
+}

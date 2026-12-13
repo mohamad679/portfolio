@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "npm run build && python3 -m http.server 4173 --bind 127.0.0.1 --directory out",
+    "build": "node frontier/build.mjs",
+    "start": "npm run dev",
+    "lint": "eslint",
+    "prototype": "next dev"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
