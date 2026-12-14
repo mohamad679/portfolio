@@ -59,7 +59,13 @@ article{align-items:start;padding:22px 0}
 article h3{margin:8px 0;width:26%;flex-shrink:0}
 article a{margin-top:14px;font-size:14px}
 #contact{background:linear-gradient(#07090c99 48%,transparent 73%),url(beyond.webp) center/cover;text-align:center;align-items:start;padding-top:21svh}
-#contact .label,#contact .social{justify-content:center}
+/* Center the divider and the word space on the beam in beyond.webp. */
+#contact .label,#contact h2{display:grid;grid-template-columns:1fr auto 1fr;white-space:nowrap}
+#contact h2{grid-template-columns:1fr 1fr;column-gap:.22em}
+#contact h2 span:first-child{padding-right:.05em}
+#contact :is(.label,h2) span:first-child{justify-self:end}
+#contact :is(.label,h2) span:last-child{justify-self:start}
+#contact .social{justify-content:center}
 .email{font-size:clamp(18px,2vw,34px);color:#f2d6a8}
 .case{max-width:900px;margin:auto;padding:145px 6vw}
 .case p{max-width:none}

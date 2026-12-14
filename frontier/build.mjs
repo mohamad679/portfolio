@@ -27,7 +27,7 @@ const map=(array,fn)=>array.map(fn).join('')
 const arrows={up:'M5 19 19 5M6 5h13v13',down:'M12 2v20m-7-7 7 7 7-7',download:'M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6',right:'M2 12h20m-7-7 7 7-7 7'}
 const icon=key=>`<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="${arrows[key]}"/></svg>`
 const cv=`<a href="/asgari.pdf" download>Download CV ${icon('download')}</a>`
-const label=i=>`<div class="label">Chapter 0${i} <i></i> ${names[i-1]}</div>`
+const label=i=>`<div class="label"><span>Chapter 0${i}</span> <i></i> <span>${names[i-1]}</span></div>`
 const url=q=>'/projects/'+q.id.toLowerCase()+'/'
 const nav=rail=>map(chapters,(name,i)=>`<a href="#${name.toLowerCase()}" aria-label="${rail ? "0"+(i+1)+" " : ""}${name}">${rail?'<span>0'+(i+1)+'</span>':name+(i===5?' '+icon('up'):'')}</a>`)
 const groups=[...new Set(p.projects.map(q=>q.group))]
@@ -85,7 +85,7 @@ ${map(p.projects.filter(q=>q.group===group),record)}
 </section>
 <section id="research"><div>${label(5)}<h2>Research</h2>
 ${map(p.research,([status,title,summary,link],i)=>`<article><h3>${status}</h3><div><strong>${title}</strong><p>${summary}</p>${link?`<a href="${link}">${i?'Repository':'Preregistered protocol'} ${icon('up')}</a>`:''}</div></article>`)}</div></section>
-<section id="contact"><div>${label(6)}<h2>Get in touch</h2><a class="email" href="mailto:${p.email}">${p.email}</a>
+<section id="contact"><div>${label(6)}<h2><span>Get in</span> <span>touch</span></h2><a class="email" href="mailto:${p.email}">${p.email}</a>
 <div class="social">${map(Object.entries(p.links),([name,link])=>`<a href="${link}">${name} ${icon('up')}</a>`)}${cv}</div></div>
 <a class="scroll" href="#home">Back to top ↑</a></section>
 </main><script type="module" src="/world.js"></script>`)
